@@ -62,7 +62,7 @@ public class LevelUpMod {
         for (Milestones.Milestone m : Milestones.at(stack, newLevel)) {
             if (Milestones.apply(player, stack, m)) {
                 gotEnchant = true;
-                enchantText = m.enchantment().location().getPath() + " " + m.enchantLevel();
+                enchantText = m.name() + " " + m.enchantLevel();
             }
         }
 
@@ -76,7 +76,7 @@ public class LevelUpMod {
                         .withStyle(ChatFormatting.LIGHT_PURPLE)
                 : Component.literal(name + " subió al nivel " + newLevel)
                         .withStyle(ChatFormatting.GOLD);
-        player.displayClientMessage(msg, true);
+        player.sendSystemMessage(msg);
     }
 
     // ---------- Mejoras que crecen con cada nivel ----------
